@@ -4,7 +4,7 @@ rem  -> <name>.srt (subtitles with speaker), <name>.subs.tsv, <name>.ctc.tsv (CT
 rem  needs: setup.ps1 done once (kit\ folder). ffmpeg only if the input is not already 16 kHz mono 16-bit wav.
 setlocal
 set R=%~dp0
-set PS=%SystemRoot%System32WindowsPowerShell1.0powershell.exe
+set PS=%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe
 set K=%R%kit
 if not exist "%K%\run.cmd" (
   echo kit\ not found - run once: powershell -ExecutionPolicy Bypass -File "%R%setup.ps1"
