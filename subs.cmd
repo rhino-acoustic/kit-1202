@@ -34,6 +34,6 @@ if not "%W%"=="%IN%" (
   )
 )
 for %%A in ("%W%") do set WN=%%~nA
-call "%K%\run.cmd" "%W%" "%O%"
+call "%R%run_kit.cmd" "%W%" "%O%"
 "%PS%" -NoProfile -ExecutionPolicy Bypass -File "%R%subs.ps1" -Final "%O%\%WN%.final.txt" -Ctc "%O%\%WN%.ctc.tsv" -Out "%O%\%N%.srt"
 endlocal
