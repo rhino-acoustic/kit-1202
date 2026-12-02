@@ -3,7 +3,7 @@
 $ErrorActionPreference = 'Stop'
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $url  = 'https://github.com/rhino-acoustic/kit-1202/releases/download/r1/b13_1202.zip'
-$sha  = '80f59fa5d642d2876e89a7d2bb7fd978d2c7c475e1513969603eaab7efc09ef9'
+$sha  = 'd1199c089a84bd1e41403cee1835c301e8a20691bcd94f7c53813d173d199828'
 $zip  = Join-Path $here 'b13_1202.zip'
 $kit  = Join-Path $here 'kit'
 if (Test-Path (Join-Path $kit 'run.cmd')) { Write-Output "kit already here: $kit"; exit 0 }
