@@ -4,6 +4,7 @@ rem  -> <name>.srt (subtitles with speaker), <name>.subs.tsv, <name>.ctc.tsv (CT
 rem  needs: setup.ps1 done once (kit\ folder). ffmpeg only if the input is not already 16 kHz mono 16-bit wav.
 setlocal
 set R=%~dp0
+set PS=%SystemRoot%System32WindowsPowerShell1.0powershell.exe
 set K=%R%kit
 if not exist "%K%\run.cmd" (
   echo kit\ not found - run once: powershell -ExecutionPolicy Bypass -File "%R%setup.ps1"
@@ -20,7 +21,7 @@ if not exist "%O%" mkdir "%O%"
 for %%A in ("%O%") do set O=%%~fA
 set N=%~n1
 set W=%IN%
-powershell -NoProfile -ExecutionPolicy Bypass -Command "$b=[IO.File]::ReadAllBytes('%IN%')[0..43]; if([Text.Encoding]::ASCII.GetString($b,0,4) -eq 'RIFF' -and [BitConverter]::ToUInt16($b,20) -eq 1 -and [BitConverter]::ToUInt16($b,22) -eq 1 -and [BitConverter]::ToUInt32($b,24) -eq 16000 -and [BitConverter]::ToUInt16($b,34) -eq 16){exit 0}else{exit 1}" 2>nul
+"%PS%" -NoProfile -ExecutionPolicy Bypass -Command "$b=[IO.File]::ReadAllBytes('%IN%')[0..43]; if([Text.Encoding]::ASCII.GetString($b,0,4) -eq 'RIFF' -and [BitConverter]::ToUInt16($b,20) -eq 1 -and [BitConverter]::ToUInt16($b,22) -eq 1 -and [BitConverter]::ToUInt32($b,24) -eq 16000 -and [BitConverter]::ToUInt16($b,34) -eq 16){exit 0}else{exit 1}" 2>nul
 if errorlevel 1 (
   if "%EG2_FFMPEG%"=="" set EG2_FFMPEG=ffmpeg
   set W=%O%\%N%.16k.wav
@@ -34,5 +35,5 @@ if not "%W%"=="%IN%" (
 )
 for %%A in ("%W%") do set WN=%%~nA
 call "%K%\run.cmd" "%W%" "%O%"
-powershell -NoProfile -ExecutionPolicy Bypass -File "%R%subs.ps1" -Final "%O%\%WN%.final.txt" -Ctc "%O%\%WN%.ctc.tsv" -Out "%O%\%N%.srt"
+"%PS%" -NoProfile -ExecutionPolicy Bypass -File "%R%subs.ps1" -Final "%O%\%WN%.final.txt" -Ctc "%O%\%WN%.ctc.tsv" -Out "%O%\%N%.srt"
 endlocal
