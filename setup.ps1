@@ -16,6 +16,7 @@ if (-not (Test-Path $zip)) {
 $h = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLower()
 if ($h -ne $sha) { throw "sha256 mismatch: $h (expected $sha). Delete $zip and run again." }
 New-Item -ItemType Directory -Force $kit | Out-Null
-& tar.exe -xf $zip -C $kit
+$tar = Join-Path $env:SystemRoot 'System32\tar.exe'          # Windows tar reads zip; a Git/MSYS tar on PATH does not
+if (Test-Path $tar) { & $tar -xf $zip -C $kit } else { Expand-Archive -Path $zip -DestinationPath $kit -Force }
 if (-not (Test-Path (Join-Path $kit 'run.cmd'))) { throw "unpack failed: $kit\run.cmd missing" }
 Write-Output "ok: $kit"
