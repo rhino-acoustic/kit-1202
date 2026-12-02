@@ -48,7 +48,7 @@ subs.cmd <audio or video file> [output folder]
 - `subs.cmd` passes these through. Run `subs.ps1` directly to change them:
   `powershell -ExecutionPolicy Bypass -File subs.ps1 -Final x.final.txt -Ctc x.ctc.tsv -Out x.srt -MaxChars 24 -NoSpeaker`
 - Force the CPU: `set EG2_CPU=1` before `subs.cmd`.
-- Only the transcript, CTC, and speakers, without subtitles: `kit\run.cmd <16k mono wav> [out]`.
+- Only the transcript, CTC, and speakers, without subtitles: `run_kit.cmd <16k mono wav> [out]`. It is the same as `kit\run.cmd` but picks the right GPU build.
 - Many files at once (transcript only, no CTC or RTTM): `kit\run_batch_many.cmd <folder> [out] [parallel=4] [gpus=0]`.
 - Live microphone: `kit\run_live.cmd mic "<device name>"`. It prints lines like `LUPD<TAB>sec<TAB>final<TAB>tail`.
 - Image or video labels: `kit\analyze.cmd <file>`.
@@ -61,7 +61,8 @@ subs.cmd <audio or video file> [output folder]
 - Korean only. Recognition on noisy or far-mic recordings is weaker than Whisper large-v3, so proofread names and numbers.
 - Subtitle time comes from aligning the final text to the CTC letters. A line whose letters were not heard the same way gets its paragraph's time, and the `matched_letters` column will be 0 or low. Check those lines.
 - Speaker numbers (`화자1`, `화자2`) are per file. They are not the same person across files.
-- GTX 10-series cards with old drivers: GPU use there is unverified. If the GPU run fails, `run.cmd` falls back to the CPU on its own.
+- GPU build choice: `subs.cmd` calls `run_kit.cmd`, which reads `nvidia-smi --query-gpu=compute_cap`. On a GTX 10-series card (6.x) it uses `kit\bin\pc_check_gpu_sm61.exe`, which has the sm_61 code built in. The default build needs a driver that reads PTX 8.4; a 1060 with driver 536.99 rejected it and fell back to the CPU. To force a build: `set KIT_EXE=<file name in kit\bin>`. The first line printed is `kit: GPU compute X -> <exe>`.
+- If the GPU run fails, it falls back to the CPU on its own (much slower). Check the log for `PTX JIT` or `CPU`.
 - The kit files are a fixed release (r1). Do not edit files inside `kit\`.
 
 ## Do / don't for agents
